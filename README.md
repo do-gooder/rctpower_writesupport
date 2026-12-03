@@ -75,6 +75,9 @@ Valid Parameters:
       Positive values indicate discharge, negative values indicate charge
       Note: Values will be automatically adjusted to fit within valid ranges.
     Default Value: 0
+  power_mng.soc_min_island - Min SOC target island mode (without grid)
+    Valid Range: 0.05 to 1.00, with at most two decimal places
+    Default Value: 0.07
   power_mng.soc_min - Min SOC target
     Valid Range: 0.00 to 1.00, with at most two decimal places
     Default Value: 0.07

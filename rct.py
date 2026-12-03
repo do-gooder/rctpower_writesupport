@@ -60,6 +60,7 @@ Valid Parameters:
   power_mng.soc_strategy          SOC control mode (0-5)
   power_mng.soc_target_set        SOC target value (0.00-1.00)
   power_mng.battery_power_extern  External battery power target (-6000-6000)
+  power_mng.soc_min_island        Minimum SOC limit island (0.05-1.00)
   power_mng.soc_min               Minimum SOC limit (0.05-1.00)
   power_mng.soc_max               Maximum SOC limit (0.00-1.00)
   power_mng.soc_charge_power      Charging power to reach soc_min
@@ -163,6 +164,7 @@ def set_value(parameter: str, value: str, host: str) -> str:
         "power_mng.soc_strategy",
         "power_mng.soc_target_set",
         "power_mng.battery_power_extern",
+        "power_mng.soc_min_island",
         "power_mng.soc_min",
         "power_mng.soc_max",
         "power_mng.soc_charge_power",
@@ -194,6 +196,9 @@ def set_value(parameter: str, value: str, host: str) -> str:
         value = validate_float(
             parameter, value, MIN_BATTERY_POWER_EXTERN, MAX_BATTERY_POWER_EXTERN
         )
+
+    elif parameter == "power_mng.soc_min_island":
+        value = validate_float(parameter, value, 0.05, 1.0)
 
     elif parameter == "power_mng.soc_min":
         value = validate_float(parameter, value, 0.05, 1.0)
@@ -236,6 +241,7 @@ def get_value(parameter: str, host: str) -> str:
         "power_mng.soc_target_set",
         "power_mng.battery_power_extern",
         "power_mng.soc_max",
+        "power_mng.soc_min_island",
         "power_mng.soc_min",
         "power_mng.soc_charge_power",
         "power_mng.soc_charge",
